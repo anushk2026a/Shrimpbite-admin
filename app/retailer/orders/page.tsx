@@ -401,7 +401,7 @@ function OrdersContent() {
                 </div>
 
                 <div className="bg-white rounded-2xl border border-border-custom overflow-hidden shadow-sm">
-                    <div className="p-6 border-b border-border-custom flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-4 sm:p-5 border-b border-border-custom flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                             <h2 className="text-lg font-bold">Recent Orders</h2>
                             {/* Filter Tabs */}
@@ -446,7 +446,7 @@ function OrdersContent() {
                                         setSearchQuery(e.target.value)
                                         setCurrentPage(1)
                                     }}
-                                    className="pl-9 pr-4 py-1.5 rounded-lg bg-background-soft border-transparent text-sm outline-none w-64 focus:ring-2 focus:ring-primary/20 transition-all"
+                                    className="pl-9 pr-4 py-1.5 rounded-lg bg-background-soft border-transparent text-sm outline-none w-48 sm:w-64 focus:ring-2 focus:ring-primary/20 transition-all"
                                 />
                             </div>
                         </div>
@@ -455,19 +455,19 @@ function OrdersContent() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left">
                             <thead>
-                                <tr className="bg-primary/5 text-xs font-bold text-primary uppercase tracking-wider border-b border-border-custom">
-                                    <th className="px-6 py-4">Order ID</th>
-                                    <th className="px-6 py-4">Type</th>
-                                    <th className="px-6 py-4">Product Details</th>
-                                    <th className="px-6 py-4">Date</th>
-                                    <th className="px-6 py-4">Total</th>
-                                    <th className="px-6 py-4">Payment</th>
-                                    <th className="px-6 py-4">Status</th>
-                                    <th className="px-6 py-4">Rider</th>
-                                    <th className="px-6 py-4 text-center">Action</th>
+                                <tr className="bg-primary/5 text-[11px] font-bold text-primary uppercase tracking-wider border-b border-border-custom whitespace-nowrap">
+                                    <th className="px-3 py-3">Order ID</th>
+                                    <th className="px-3 py-3">Type</th>
+                                    <th className="px-3 py-3">Product Details</th>
+                                    <th className="px-3 py-3">Date</th>
+                                    <th className="px-3 py-3">Total</th>
+                                    <th className="px-3 py-3">Payment</th>
+                                    <th className="px-3 py-3">Status</th>
+                                    <th className="px-3 py-3">Rider</th>
+                                    <th className="px-3 py-3 text-center">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-border-custom text-sm">
+                            <tbody className="divide-y divide-border-custom text-xs sm:text-sm">
                                 {paginatedOrders.length === 0 ? (
                                     <tr>
                                         <td colSpan={9} className="px-6 py-12 text-center text-text-muted">
@@ -482,8 +482,8 @@ function OrdersContent() {
                                             onClick={() => setShowInvoice(order)}
                                             className="hover:bg-background-soft/50 transition-colors cursor-pointer group/row"
                                         >
-                                            <td className="px-6 py-4 font-bold text-primary">{order.id}</td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-3 py-3 font-bold text-primary text-xs whitespace-nowrap">{order.id}</td>
+                                            <td className="px-3 py-3 whitespace-nowrap">
                                                 {order.orderType === "Subscription" ? (
                                                     <span className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-wide bg-green-50 text-green-700 border border-green-200 w-fit">
                                                         <RefreshCw size={10} />
@@ -495,7 +495,7 @@ function OrdersContent() {
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="px-6 py-4 font-medium max-w-[200px]" title={order.product}>
+                                            <td className="px-3 py-3 font-medium max-w-[170px]" title={order.product}>
                                                 <div className="flex flex-col gap-1">
                                                     <span className="truncate block">{order.product}</span>
                                                     {order.subscriptionDetails && (
@@ -514,9 +514,9 @@ function OrdersContent() {
                                                     )}
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 text-text-muted whitespace-nowrap text-xs">{order.date}</td>
-                                            <td className="px-6 py-4 font-bold">₹{order.price}</td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-3 py-3 text-text-muted whitespace-nowrap text-xs">{order.date}</td>
+                                            <td className="px-3 py-3 font-bold whitespace-nowrap">₹{order.price}</td>
+                                            <td className="px-3 py-3 whitespace-nowrap">
                                                 <span className={cn(
                                                     "flex items-center gap-1.5 font-semibold",
                                                     (order.payment === "Paid" || order.payment === "Success") ? "text-primary" : "text-warning"
@@ -525,15 +525,15 @@ function OrdersContent() {
                                                     {order.payment || "Pending"}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-3 py-3 whitespace-nowrap">
                                                 <span className={cn(
-                                                    "px-3 py-1 rounded-full text-[11px] font-black uppercase border whitespace-nowrap",
+                                                    "px-2.5 py-1 rounded-full text-[10px] font-black uppercase border whitespace-nowrap",
                                                     getStatusStyle(order.status)
                                                 )}>
                                                     {order.status}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 relative group/rider">
+                                            <td className="px-3 py-3 relative group/rider min-w-[115px]">
                                                 {(() => {
                                                     const isLocked = ["New", "Pending", "Accepted"].includes(order.status);
 
@@ -628,8 +628,8 @@ function OrdersContent() {
                                                     );
                                                 })()}
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <div className="flex items-center justify-center gap-2">
+                                            <td className="px-3 py-3 whitespace-nowrap">
+                                                <div className="flex items-center justify-center gap-1.5">
                                                     <button
                                                         onClick={(e) => {
                                                             e.stopPropagation();

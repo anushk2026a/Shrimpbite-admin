@@ -22,6 +22,9 @@ export default function Sidebar() {
     useEffect(() => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
         setMounted(true)
+        if (window.innerWidth < 1024) {
+            setCollapsed(true)
+        }
         if (user) {
             setRole(user.role)
             localStorage.setItem("role", user.role)
